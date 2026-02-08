@@ -1,0 +1,21 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# User data & outputs
+data/*
+!data/.gitkeep
+output/
+
+# macOS
+.DS_Store
+
+# Claude Code user settings
+.claude/settings.local.json
