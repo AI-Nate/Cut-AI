@@ -1,5 +1,5 @@
 """
-Gemini Translator - Translate text using Gemini 3.0 Pro.
+Gemini Translator - Translate text using Gemini.
 Self-contained utility for batch translation with caching.
 """
 import logging
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class GeminiTranslator:
-    """Translate text using Gemini 3.0 Pro with batch support and caching."""
+    """Translate text using Gemini with batch support and caching."""
 
     def __init__(self):
         if not config.VERTEX_AI_API_KEY:

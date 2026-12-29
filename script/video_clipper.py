@@ -257,7 +257,7 @@ def _generate_translated_srt_content(
 ) -> str:
     """
     Generate translated-only SRT subtitle content (Chinese only, no English).
-    Uses Gemini 3.0 Pro for translation.
+    Uses Gemini for translation.
 
     Args:
         segments: List of segment dicts with start_sec, end_sec, text

@@ -7,7 +7,7 @@ Automatically extract viral highlight clips from long-form video recordings usin
 
 ## What It Does
 
-Cut-AI takes a long video recording and its VTT transcript, uses **Gemini 3.0 Pro** to identify the most shareable 2-3 minute segments, then clips them from the source video using FFmpeg.
+Cut-AI takes a long video recording and its VTT transcript, uses **Gemini** to identify the most shareable 2-3 minute segments, then clips them from the source video using FFmpeg.
 
 The default data source is a **Zoom meeting recording** — Zoom provides both the MP4 video and a VTT transcript file when cloud recording is enabled. However, Cut-AI works with any video + VTT transcript pair, so you can adapt it to webinars, lectures, podcasts, live streams, or any other long-form recording.
 
@@ -29,11 +29,11 @@ The three-phase pipeline:
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/your-username/Cut-AI.git
+git clone https://github.com/AI-Nate/Cut-AI.git
 cd Cut-AI
 
 # 2. Create and activate a virtual environment
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
 
 # 3. Install dependencies
@@ -160,7 +160,7 @@ All configuration lives in `script/config.py` and `.env`:
 |---|---|---|
 | `VERTEX_AI_API_KEY` | `.env` | Your Vertex AI API key |
 | `GOOGLE_CLOUD_PROJECT` | `.env` | Your GCP project ID |
-| `GEMINI_MODEL` | `config.py` | Model name (default: `gemini-3-pro-preview`) |
+| `GEMINI_MODEL` | `.env` (optional) | Model name (default: `gemini-3.5-flash`). Google retires old names; if you get a 404, set a current one here |
 | `MIN_CLIP_DURATION_SECONDS` | `config.py` | Minimum clip length (default: 90s) |
 | `MAX_CLIP_DURATION_SECONDS` | `config.py` | Maximum clip length (default: 180s) |
 | `TARGET_HIGHLIGHTS_COUNT` | `config.py` | Number of clips to extract (default: 7) |
@@ -178,6 +178,14 @@ Content drafts are optimized for these platforms:
 | Instagram Reels | Visual-first, hashtag strategy |
 | Facebook | Engagement-optimized, longer captions |
 | Threads | Conversational, community-oriented |
+
+## Who made this
+
+Cut-AI is made by the founder of [Ipsion](https://ipsion.ai/?utm_source=github&utm_medium=oss&utm_campaign=cut-ai), a hosted team of AI agents that research, write and
+follow up for you. Cut-AI is a separate, free tool: you do not need Ipsion to use it.
+If you want help with the posts around your clips, [try Ipsion](https://ipsion.ai/?utm_source=github&utm_medium=oss&utm_campaign=cut-ai).
+
+More free tools: [Ipsion Labs](https://ipsion.ai/labs/?utm_source=github&utm_medium=oss&utm_campaign=cut-ai)
 
 ## License
 

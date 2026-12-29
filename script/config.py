@@ -13,7 +13,9 @@ VERTEX_AI_API_KEY = os.getenv("VERTEX_AI_API_KEY")
 GOOGLE_CLOUD_PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT")
 
 # Model Configuration
-GEMINI_MODEL = "gemini-3-pro-preview"
+# Google retires model names over time. If you get a 404, set GEMINI_MODEL in .env
+# to a current one instead of editing this file.
+GEMINI_MODEL = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash"
 
 # Clip Configuration
 MIN_CLIP_DURATION_SECONDS = 90   # 1.5 minutes

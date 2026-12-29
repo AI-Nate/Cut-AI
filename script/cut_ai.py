@@ -2,7 +2,7 @@
 """
 Cut-AI - Automatic Video Highlight Extraction
 
-Uses Gemini 3.0 Pro to identify educational highlights from video transcripts,
+Uses Gemini to identify educational highlights from video transcripts,
 then clips them into short videos for social media.
 
 Usage:
@@ -58,7 +58,7 @@ def analyze_command(args):
     print(f"   Transcript length: {len(transcript):,} characters")
     
     # Analyze with Gemini
-    print(f"\n🤖 Analyzing with Gemini 3.0 Pro...")
+    print(f"\n🤖 Analyzing with {config.GEMINI_MODEL}...")
     print(f"   Looking for {target_count} highlights (2-3 min each)")
     
     try:

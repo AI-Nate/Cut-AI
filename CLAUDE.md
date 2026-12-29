@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Cut-AI is a Python CLI tool that automatically extracts highlight clips from long-form video recordings. It uses Gemini 3.0 Pro to analyze VTT transcripts, identify the best 2-3 minute segments, and then clips them from the source video using FFmpeg. It optionally burns in subtitles (monolingual or bilingual English + translated).
+Cut-AI is a Python CLI tool that automatically extracts highlight clips from long-form video recordings. It uses Gemini to analyze VTT transcripts, identify the best 2-3 minute segments, and then clips them from the source video using FFmpeg. It optionally burns in subtitles (monolingual or bilingual English + translated).
 
 ## Directory Structure
 
@@ -94,7 +94,7 @@ output/<session>/
 
 - Requires `.env` with `VERTEX_AI_API_KEY` and `GOOGLE_CLOUD_PROJECT`
 - Uses Vertex AI mode for Google GenAI SDK (not direct Gemini API keys)
-- Model: `gemini-3-pro-preview` (set in `script/config.py`)
+- Model: `gemini-3.5-flash` by default (set `GEMINI_MODEL` in `.env` to change it)
 - FFmpeg must be installed (`brew install ffmpeg`)
 
 ## Conventions

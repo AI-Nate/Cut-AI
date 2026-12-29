@@ -1,5 +1,5 @@
 """
-Gemini Analyzer - Use Gemini 3.0 Pro to identify video highlights.
+Gemini Analyzer - Use Gemini to identify video highlights.
 Self-contained module for AI-powered transcript analysis.
 """
 import json
@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 class GeminiAnalyzer:
-    """Analyze transcripts using Gemini 3.0 Pro to find highlights."""
+    """Analyze transcripts using Gemini to find highlights."""
     
     def __init__(self):
         if not config.VERTEX_AI_API_KEY:
@@ -63,7 +63,7 @@ class GeminiAnalyzer:
             )],
             config=types.GenerateContentConfig(
                 temperature=0.3,  # Lower for more consistent output
-                max_output_tokens=4096
+                max_output_tokens=65536  # thinking tokens count toward this
             )
         )
         
